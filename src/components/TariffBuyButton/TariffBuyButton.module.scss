@@ -1,0 +1,45 @@
+@use '../../styles/tokens' as *;
+
+.root {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.buyButton {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  border: 1px solid $color-pink;
+  border-radius: $pill-radius;
+  color: $color-pink;
+  font-size: $btn-primary-size;
+  font-weight: 700;
+  line-height: $btn-primary-lh;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: rgba($color-pink, 0.08);
+  }
+}
+
+.cartButton {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-left: 0;
+  border: 1px solid $color-pink;
+  border-radius: $pill-radius;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: rgba($color-pink, 0.08);
+  }
+}
+
+.cartIcon {
+  width: 24px;
+  height: 24px;
+}

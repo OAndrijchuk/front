@@ -1,0 +1,70 @@
+@use '../../styles/tokens' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 424px;
+  max-width: 100%;
+}
+
+.label {
+  color: $color-label-gold;
+  font-size: $uppercase-s-size;
+  line-height: 12px;
+  letter-spacing: -0.2px;
+  text-transform: uppercase;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 55px;
+  padding: 6px 5px;
+  border: 1px solid $color-filter-border;
+  border-radius: $filter-radius;
+  background: linear-gradient(
+    90deg,
+    $color-filter-bg-start 0%,
+    $color-filter-bg-end 100%
+  );
+}
+
+.button,
+.buttonActive {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 42px;
+  padding: 0 9px;
+  border-radius: $filter-btn-radius;
+  color: $color-muted-text;
+  font-size: $body-m-size;
+  line-height: 18.4px;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.buttonActive {
+  color: $color-bg-base;
+  background: linear-gradient(
+    79.35deg,
+    $color-filter-active-start 0%,
+    $color-filter-active-end 100%
+  );
+}
+
+.flag {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.button:last-child .flag,
+.buttonActive:last-child .flag {
+  width: 20px;
+  height: 20px;
+}

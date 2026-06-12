@@ -1,0 +1,59 @@
+@use '../../styles/tokens' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: $card-width;
+  min-height: 614px;
+  padding: 18px 16px 16px;
+  border: 1px solid rgba(190, 78, 255, 0.25);
+  border-radius: $card-radius;
+  background: linear-gradient(
+    91.46deg,
+    rgba(190, 78, 255, 0.04) 37.84%,
+    rgba(255, 74, 183, 0.04) 100%
+  );
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 12px;
+  border-radius: $title-radius;
+  background: rgba(67, 43, 84, 0.65);
+}
+
+.headerTop {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.titleBlock {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.bottomBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: auto;
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

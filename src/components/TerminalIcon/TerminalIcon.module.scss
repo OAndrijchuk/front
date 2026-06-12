@@ -1,0 +1,15 @@
+@use '../../styles/tokens' as *;
+
+.root {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.chart {
+  position: absolute;
+  width: 17.53px;
+  height: 14.79px;
+}

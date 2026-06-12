@@ -1,0 +1,51 @@
+@use '../../styles/tokens' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  max-width: 560px;
+  padding: 20px 24px;
+  border: 1px solid rgba(255, 74, 183, 0.35);
+  border-radius: $title-radius;
+  background: rgba(42, 28, 60, 0.85);
+}
+
+.title {
+  margin: 0;
+  color: $color-light-pink;
+  font-size: $body-m-size;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.message {
+  margin: 0;
+  color: $color-light-purple;
+  font-size: $body-s-size;
+  line-height: 1.5;
+}
+
+.retryButton {
+  min-width: 120px;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid $color-pink;
+  border-radius: $pill-radius;
+  color: $color-pink;
+  font-size: $btn-primary-size;
+  font-weight: 700;
+  line-height: $btn-primary-lh;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: rgba($color-pink, 0.08);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.65;
+  }
+}

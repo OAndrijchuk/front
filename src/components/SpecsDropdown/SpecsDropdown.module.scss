@@ -1,0 +1,85 @@
+@use '../../styles/tokens' as *;
+
+.root {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.trigger {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.triggerIconClosed,
+.triggerIconOpen {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.triggerIconClosed {
+  transform: rotate(90deg);
+}
+
+.triggerIconOpen {
+  transform: rotate(0deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1000;
+  width: 260px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: $color-dropdown-purple;
+  box-shadow:
+    0 0 24px rgba(0, 0, 0, 0.2),
+    0 0 40px rgba(255, 74, 183, 0.2);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90.35deg,
+    $color-dropdown-row-gradient-start 0%,
+    $color-dropdown-row-gradient-mid 53.84%,
+    $color-dropdown-row-gradient-end 99.04%
+  );
+}
+
+.row dt,
+.row dd {
+  margin: 0;
+  font-size: $body-s-size;
+  font-weight: 400;
+  line-height: $body-s-lh;
+  letter-spacing: $body-s-tracking;
+}
+
+.row dt {
+  flex-shrink: 0;
+  width: 74px;
+  color: $color-dropdown-row-label;
+}
+
+.row dd {
+  color: $color-white;
+  white-space: nowrap;
+}

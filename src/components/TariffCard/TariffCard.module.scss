@@ -1,0 +1,349 @@
+@use '../../styles/tokens' as *;
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: $card-width;
+  min-height: 614px;
+  overflow: visible;
+  border: 1px solid $color-stroke-idle;
+  border-radius: $card-radius;
+  background: linear-gradient(
+    91.46deg,
+    rgba(190, 78, 255, 0.06) 37.84%,
+    rgba(255, 74, 183, 0.06) 100%
+  );
+  box-shadow: 0 0 48px $color-card-shadow;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease,
+    z-index 0s;
+
+  &:hover,
+  &:focus-within {
+    z-index: 5;
+    border-color: $color-stroke-hover;
+    background: linear-gradient(
+      91.46deg,
+      rgba(190, 78, 255, 0.09) 37.84%,
+      rgba(255, 74, 183, 0.09) 100%
+    );
+    transform: translateY(-2px);
+
+    .glowIdle {
+      opacity: 0;
+    }
+
+    .glowHover {
+      opacity: 1;
+    }
+
+    .header:not(.headerPremium) {
+      background: $color-title-premium;
+    }
+
+    .price {
+      color: $color-light-purple;
+    }
+  }
+}
+
+.cardSpecsOpen {
+  z-index: 20;
+}
+
+.cardPremium {
+  border-color: $color-stroke-hover;
+  background: linear-gradient(
+    91.46deg,
+    rgba(190, 78, 255, 0.09) 37.84%,
+    rgba(255, 74, 183, 0.09) 100%
+  );
+
+  .glowIdle {
+    opacity: 0;
+  }
+
+  .glowHover {
+    opacity: 1;
+  }
+
+  .price {
+    color: $color-light-purple;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid $color-stroke-hover;
+  border-radius: 50px;
+  background: linear-gradient(
+    95.9deg,
+    $color-badge-gradient-start 5.07%,
+    $color-badge-gradient-end 114.33%
+  );
+  color: $color-white;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.24px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.glowIdle,
+.glowHover {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.glowIdle {
+  width: 76px;
+  height: 8px;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.glowHover {
+  width: 200px;
+  height: 8px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 22px;
+  padding: 18px 16px 16px;
+}
+
+.bottomBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: auto;
+}
+
+.header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: visible;
+  padding: 14px 12px;
+  border-radius: $title-radius;
+  background: $color-title-idle;
+  transition: background-color 0.25s ease;
+}
+
+.headerPremium {
+  background: $color-title-premium;
+}
+
+.headerTop {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.titleBlock {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: $color-light-pink;
+  font-size: $heading-h3-size;
+  font-weight: 500;
+  line-height: $heading-h3-lh;
+  letter-spacing: $heading-h3-tracking;
+}
+
+.priceRow {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  margin-top: 4px;
+}
+
+.price {
+  color: $color-pink;
+  font-size: $heading-h3-size;
+  font-weight: 500;
+  line-height: $heading-h3-lh;
+  letter-spacing: $heading-h3-tracking;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.period {
+  color: $color-light-purple;
+  font-size: $body-m-size;
+  line-height: $body-m-lh;
+  letter-spacing: $body-m-tracking;
+}
+
+.specsBar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  padding: 3px 5px 3px 9px;
+  border-radius: 999px;
+  background: $color-specs-pill-bg;
+  backdrop-filter: blur(6px);
+}
+
+.specsSummary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: $color-dark;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terminalsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 6px 8px;
+  border-radius: $row-radius;
+  background: linear-gradient(
+    90deg,
+    $color-row-gradient-start 0%,
+    $color-row-gradient-mid 50%,
+    $color-row-gradient-start 100%
+  );
+}
+
+.terminalsLabel,
+.terminalsValue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.terminalsLabel {
+  color: $color-white;
+  font-size: $body-s-size;
+  line-height: $body-s-lh;
+  letter-spacing: $body-s-tracking;
+}
+
+.terminalsValue {
+  margin-left: auto;
+  color: $color-terminals-value;
+  font-size: $body-s-size;
+  line-height: $body-s-lh;
+  letter-spacing: $body-s-tracking;
+}
+
+.monitorIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.questionIcon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.5;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: $color-light-purple;
+  font-size: $uppercase-s-size;
+  font-weight: 400;
+  line-height: $uppercase-s-lh;
+  letter-spacing: $uppercase-s-tracking;
+  text-transform: uppercase;
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.featureItem {
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+  padding: 6px;
+  border-radius: $row-radius;
+  background: linear-gradient(
+    90deg,
+    $color-row-gradient-start 0%,
+    $color-row-gradient-mid 50%,
+    $color-row-gradient-start 100%
+  );
+  color: $color-white;
+  font-size: $body-s-size;
+  line-height: 1.4;
+}
+
+.tickWrap {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 19px;
+  margin-top: 2px;
+}
+
+.tickIcon {
+  width: 16px;
+  height: 16px;
+  transform: rotate(90deg);
+  transform-origin: center;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  padding: 4px 8px;
+  border-radius: $tag-radius;
+  background: $color-tag-bg;
+  color: $color-light-pink;
+  font-size: $body-s-size;
+  line-height: $body-s-lh;
+  letter-spacing: -0.28px;
+  white-space: nowrap;
+}

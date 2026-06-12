@@ -1,0 +1,94 @@
+@use '../../styles/tokens' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 286px;
+  max-width: 100%;
+}
+
+.label {
+  color: $color-label-gold;
+  font-size: $uppercase-s-size;
+  line-height: 15.6px;
+  text-transform: uppercase;
+}
+
+.control {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 55px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: $filter-radius;
+  background: linear-gradient(
+    90deg,
+    $color-filter-bg-start 0%,
+    $color-filter-bg-end 100%
+  );
+  color: $color-white;
+  font-size: $body-m-size;
+  line-height: 1.4;
+  letter-spacing: -0.48px;
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.calendarIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.chevron,
+.chevronOpen {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  padding: 17px;
+  border-radius: 12px;
+  background: rgba(30, 19, 45, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.option {
+  display: block;
+  width: 100%;
+  padding: 2px 0;
+  color: $color-white;
+  font-size: $body-m-size;
+  line-height: 20px;
+  text-align: left;
+  text-transform: lowercase;
+
+  &:hover {
+    color: $color-pink;
+  }
+
+  &[aria-selected='true'] {
+    color: $color-pink;
+  }
+}

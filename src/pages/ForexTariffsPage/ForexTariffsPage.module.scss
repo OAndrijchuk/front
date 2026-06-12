@@ -1,0 +1,86 @@
+@use '../../styles/tokens' as *;
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: $color-bg-base;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      872.45px 665.2px at 50% 17.6%,
+      $color-bg-radial-start 0%,
+      $color-bg-radial-end 100%
+    ),
+    $color-bg-base;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: $page-max-width;
+  margin: 0 auto;
+  padding: $page-padding-top 0 $page-padding-x 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: $filters-gap;
+  margin-bottom: $section-gap;
+}
+
+.title {
+  margin: 0;
+  color: $color-white;
+  font-size: $heading-page-size;
+  font-weight: 400;
+  line-height: $heading-page-lh;
+  letter-spacing: $heading-page-tracking;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.cardsSection {
+  width: 100%;
+}
+
+.cardsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $card-gap;
+  justify-content: center;
+  align-items: stretch;
+  overflow: visible;
+  width: 100%;
+}
+
+.status {
+  margin: 0;
+  color: $color-light-purple;
+  font-size: $body-m-size;
+  line-height: 1.4;
+}
+
+
+
+@media (max-width: 900px) {
+
+  .title {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .cardsGrid {
+    justify-content: center;
+  }
+}

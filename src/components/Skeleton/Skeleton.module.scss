@@ -1,0 +1,39 @@
+@use '../../styles/tokens' as *;
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.block {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.roundedSm {
+  border-radius: $row-radius;
+}
+
+.roundedMd {
+  border-radius: $title-radius;
+}
+
+.roundedLg {
+  border-radius: $card-radius;
+}
+
+.roundedPill {
+  border-radius: $pill-radius;
+}

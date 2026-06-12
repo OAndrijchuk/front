@@ -1,0 +1,10 @@
+@use '../../styles/tokens' as *;
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $card-gap;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+}
